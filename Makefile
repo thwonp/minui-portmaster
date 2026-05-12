@@ -1,5 +1,5 @@
 PAK_NAME := $(shell jq -r .name pak.json)
-PAK_DIR := "Emus/tg5040"
+PLATFORMS := $(shell jq -r '.platforms[]' pak.json)
 
 MINUI_BASH_VERSION := 1.0.0
 MINUI_POWER_CONTROL_VERSION := 2.0.1
@@ -91,18 +91,20 @@ release-pakz: build
 	mkdir -p dist
 	rm -f dist/$(PAK_NAME).pakz
 	rm -rf /tmp/pakz-build
-	mkdir -p "/tmp/pakz-build/$(PAK_DIR)/$(PAK_NAME).pak"
-	git archive --format=tar HEAD | tar -x -C "/tmp/pakz-build/$(PAK_DIR)/$(PAK_NAME).pak"
-	while IFS= read -r file; do cp --parents -r "$$file" "/tmp/pakz-build/$(PAK_DIR)/$(PAK_NAME).pak/"; done < .gitarchiveinclude
 	mkdir -p "/tmp/pakz-build/Roms/Ports ($(PAK_NAME))"
 	touch "/tmp/pakz-build/Roms/Ports ($(PAK_NAME))/0) Portmaster.sh"
-	mkdir -p "/tmp/pakz-build/$(PAK_DIR)/$(PAK_NAME).pak/lib"
-	tar -xf files/lib.tar.gz -C "/tmp/pakz-build/$(PAK_DIR)/$(PAK_NAME).pak/lib"
-	rm /tmp/pakz-build/$(PAK_DIR)/$(PAK_NAME).pak/files/lib.tar.gz
-	mkdir -p "/tmp/pakz-build/$(PAK_DIR)/$(PAK_NAME).pak/bin"
-	tar -xf files/bin.tar.gz -C "/tmp/pakz-build/$(PAK_DIR)/$(PAK_NAME).pak/bin"
-	rm /tmp/pakz-build/$(PAK_DIR)/$(PAK_NAME).pak/files/bin.tar.gz
-	unzip -oq "PortMaster/pylibs.zip" -d "/tmp/pakz-build/$(PAK_DIR)/$(PAK_NAME).pak/PortMaster"
-	rm -f /tmp/pakz-build/$(PAK_DIR)/$(PAK_NAME).pak/PortMaster/pylibs.zip
+	for platform in $(PLATFORMS); do \
+		mkdir -p "/tmp/pakz-build/Emus/$$platform/$(PAK_NAME).pak"; \
+		git archive --format=tar HEAD | tar -x -C "/tmp/pakz-build/Emus/$$platform/$(PAK_NAME).pak"; \
+		while IFS= read -r file; do cp --parents -r "$$file" "/tmp/pakz-build/Emus/$$platform/$(PAK_NAME).pak/"; done < .gitarchiveinclude; \
+		mkdir -p "/tmp/pakz-build/Emus/$$platform/$(PAK_NAME).pak/lib"; \
+		tar -xf files/lib.tar.gz -C "/tmp/pakz-build/Emus/$$platform/$(PAK_NAME).pak/lib"; \
+		rm "/tmp/pakz-build/Emus/$$platform/$(PAK_NAME).pak/files/lib.tar.gz"; \
+		mkdir -p "/tmp/pakz-build/Emus/$$platform/$(PAK_NAME).pak/bin"; \
+		tar -xf files/bin.tar.gz -C "/tmp/pakz-build/Emus/$$platform/$(PAK_NAME).pak/bin"; \
+		rm "/tmp/pakz-build/Emus/$$platform/$(PAK_NAME).pak/files/bin.tar.gz"; \
+		unzip -oq "PortMaster/pylibs.zip" -d "/tmp/pakz-build/Emus/$$platform/$(PAK_NAME).pak/PortMaster"; \
+		rm -f "/tmp/pakz-build/Emus/$$platform/$(PAK_NAME).pak/PortMaster/pylibs.zip"; \
+	done
 	cd /tmp/pakz-build && zip -r "$(PWD)/dist/$(PAK_NAME).pakz" .
 	rm -rf /tmp/pakz-build

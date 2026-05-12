@@ -7,10 +7,12 @@
   "repo_url": "https://github.com/ben16w/minui-portmaster",
   "release_filename": "PORTS.pakz",
   "banners": {
-    "BRICK": ".github/resources/banner.png"
+    "BRICK": ".github/resources/banner.png",
+    "ZERO28": ".github/resources/banner.png"
   },
   "platforms": [
-    "tg5040"
+    "tg5040",
+    "zero28"
   ],
   "update_ignore": [
     "PortMaster"
