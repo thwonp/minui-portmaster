@@ -27,9 +27,10 @@ MinUI PortMaster is an Emu Pak for [MinUI](https://github.com/shauninman/MinUI) 
 MinUI PortMaster is designed and tested for the following platforms:
 
 - `tg5040`: Trimui Brick (formerly `tg3040`), Trimui Smart Pro
+- `zero28`: MagicX Zero28
 
 > [!IMPORTANT]
-> MinUI PortMaster has been designed to run on TrimUI devices only.
+> MinUI PortMaster has been designed for handheld devices running MinUI or NextUI. Currently supported devices are listed above.
 
 ## Disclaimer
 
