@@ -362,7 +362,7 @@ preflight_checks() {
     chmod +x "$PAK_DIR/bin/jq"
     chmod +x "$PAK_DIR/bin/bash"
 
-    allowed_platforms="tg5040"
+    allowed_platforms="tg5040 zero28"
     if ! echo "$allowed_platforms" | grep -q "$PLATFORM"; then
         echo "$PLATFORM is not a supported platform."
         exit 1
